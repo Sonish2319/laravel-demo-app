@@ -1,0 +1,68 @@
+.pagenotfound{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.pagenotfound h2{
+    font-size: 57px;
+    color: green;
+    font-family: 'Bitter', sans-serif !important;
+}
+
+.pagenotfound p {
+    width: 715px;
+    font-family: 'Bitter', sans-serif;
+    margin-bottom: 20px;
+}
+
+.pagenotfound .pagenotfound_img{
+    width: 347px;
+    height:  167px;
+}
+
+.homepage_button{
+    border: none;
+    border-radius: 7px;
+    padding: 5px 10px;
+    background-color: #01AA3F;
+    color: white;
+}
+
+.homepage_button:hover{
+    background-color: var(----menu-bg);
+}
+
+
+
+/* Mobile View (max-width: 767px) */
+@media (max-width: 767px) {
+    .pagenotfound {
+        padding: 20px 10px; 
+        flex-direction: column;
+        text-align: center; 
+    }
+
+    .pagenotfound h2 {
+        font-size: 32px; 
+    }
+
+    .pagenotfound p {
+        width: 100%; 
+        font-size: 14px; 
+        margin-bottom: 15px; 
+        padding: 0 10px; 
+    }
+
+    .pagenotfound .pagenotfound_img {
+        width: 250px; 
+        height: auto; 
+    }
+
+    .homepage_button {
+        font-size: 14px; 
+        padding: 5px 8px; 
+        border-radius: 5px; 
+    }
+}

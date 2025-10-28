@@ -1,0 +1,47 @@
+@extends('system.layouts.index')
+
+@section('search')
+    <x-system.form :action="$indexUrl">
+        <x-slot name="inputs">
+            <x-system.search :input="[
+                'name' => 'keyword',
+                'value' => Request::input('keyword') ?? old('keyword'),
+                'placeholder' => 'Enter Keyword',
+            ]" />
+        </x-slot>
+    </x-system.form>
+@endsection
+
+@section('create')
+    @if (checkPermission($indexUrl . '/create', 'POST'))
+        <a href="{{ route($indexUrl . '.create', ['moduleId' => request()->moduleId]) }}" class="btn btn-success btn-sm"><i
+                class="fa fa-plus"></i>
+            Add</a>
+    @endif
+@endsection
+
+
+@section('headings')
+    <th>{{ translate('S.N') }}</th>
+    <th>{{ translate('Title') }}</th>
+    <th>{{ translate('Action') }}</th>
+@endsection
+
+@section('data')
+    @foreach ($items as $key => $item)
+        <tr>
+            <td>{{ $key + 1 }}</td>
+            <td>{{ translate($item->name) }}</td>
+            <td>
+                @if (checkPermission($indexUrl . '/*' . '/edit', 'PUT'))
+                    <a href="{{ url('system/permissions/' . $item->id . '/edit?moduleId=' . request()->moduleId) }}"
+                        class="btn btn-success btn-sm mr-1">
+                        <i class="fas fa-pen"></i>
+                    </a>
+                @endif
+
+                @include('system.partials.deleteButton')
+            </td>
+        </tr>
+    @endforeach
+@endsection

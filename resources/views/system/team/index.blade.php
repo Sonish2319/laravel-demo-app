@@ -1,0 +1,51 @@
+@extends('system.layouts.index')
+
+
+@section('search')
+    <x-system.form :action="$indexUrl">
+        <x-slot name="inputs">
+            <x-system.search :input="[
+                'name' => 'keyword',
+                'value' => Request::input('keyword') ?? old('keyword'),
+                'placeholder' => 'Enter Keyword',
+            ]" />
+        </x-slot>
+    </x-system.form>
+@endsection
+
+@section('headings')
+    <th>{{ translate('S.N') }}</th>
+    <th>{{ translate('Name') }}</th>
+    <th>{{ translate('Designation (Eng)') }}</th>
+    <th>{{ translate('Designation (Np)') }}</th>
+    <th>{{ translate('Email') }}</th>
+    <th>{{ translate('Photo') }}</th>
+    <th>{{ translate('Status') }}</th>
+    @if (checkPermission($indexUrl . '/*' . '/edit', 'PUT') || checkPermission($indexUrl . '/*', 'DELETE'))
+        <th>{{ translate('Action') }}</th>
+    @endif
+@endsection
+
+@section('data')
+    @foreach ($items as $key => $item)
+        <tr>
+            <td>{{ translate($key + 1) }}</td>
+            <td>{{ translate($item->name) ?? '-' }}</td>
+            <td>{{ translate($item->designation_eng) ?? '-' }}</td>
+            <td>{{ translate($item->designation_np) ?? '-' }}</td>
+            <td>{{ $item->email ?? '-' }}</td>
+            <td>
+                {!! file_exists($item->files()->value('path')) ? indexImagePreview($item) : '-' !!}
+            </td>
+
+            <td>{!! statusBadge($item, $indexUrl) !!}</td>
+            @if (checkPermission($indexUrl . '/*' . '/edit', 'PUT') || checkPermission($indexUrl . '/*', 'DELETE'))
+                <td>
+                    @include('system.partials.editButton')
+                    @include('system.partials.deleteButton')
+                    @include('system.partials.showButton')
+                </td>
+            @endif
+        </tr>
+    @endforeach
+@endsection

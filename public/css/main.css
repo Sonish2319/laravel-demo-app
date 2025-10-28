@@ -1,0 +1,75 @@
+:root {
+    ----top-bg: #e6f2ea;
+    /* ----top-font-size: 14px; */
+    ----header-font-family: "Roboto", sans-serif;
+    ----manrope-font: "Manrope", sans-serif;
+    ---font-family: "Manrope", sans-serif;
+    ----bitter-font: "Bitter", serif;
+    ----top-textcolor: #027f30;
+    ----header-textcolor: #264f8b;
+    ----menu-bg: #027f30;
+    ----menu-hover: #00a53d;
+    ----highlight-bg: #359959;
+    ----footer-bg: #0e9841;
+    ----usual-font-size: 18px;
+    ----subtitle-font: 25px;
+    ----title-font: 31px;
+    ----gallery-caption-font: 20px;
+    /* Media Query */
+    ---media-main-font: 14px;
+    ---media-sub-title-font: 16px;
+    ---media-title-font: 18px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: var(----header-font-family);
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    /* min-height: 100%; */
+}
+
+.main-content {
+    flex: 1;
+    font-size: var(---media-title-font);
+    text-align: center;
+}
+
+/* Mobile screens (up to 480px) */
+@media only screen and (max-width: 480px) {
+    .wrapper {
+        flex-direction: column;
+        /* padding: 10px; */
+    }
+
+    .main-content {
+        font-size: 16px;
+        text-align: left;
+    }
+}
+
+/* Tablet screens (481px to 768px) */
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+    .wrapper {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .main-content {
+        font-size: 17px;
+        text-align: left;
+    }
+}

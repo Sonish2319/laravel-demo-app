@@ -1,0 +1,38 @@
+:root{
+    ---media-main-font: 14px;
+    ---media-sub-title: 16px;
+    ---media-title: 18px;
+}
+
+
+.detail__page-inner-seperator {
+    margin: auto;
+}
+
+.detail-4 .detail__page-inner .news__subTitle {
+    font-size: 22px;
+}
+
+.post__meta {
+    justify-content: start !important;
+}
+
+.bulletin-pdf{
+    padding: 20px 0;
+}
+
+.bulletin-pdf-title{
+    font-weight: 500;
+    font-family: 'Bitter', serif;
+    font-size: 31px;
+    color: #4E8ABF;
+    text-align: left;
+}
+
+.bulletin-pdf-desc p{
+    color: #959595;
+    font-size: 18px;
+    font-weight: lighter;
+    font-family: 'Manrope', sans-serif;
+    text-align: justify;
+}

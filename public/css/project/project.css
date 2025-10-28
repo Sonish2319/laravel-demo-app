@@ -1,0 +1,159 @@
+:root {
+    ---title-font-size: 20px;
+    ---media-main-font: 14px;
+    ---media-sub-title: 16px;
+    ---media-title: 18px;
+}
+
+.project_content {
+    padding: 40px 0;
+}
+
+.project_list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.project-box {
+    background-color: #f4f4f4;
+    border: 1px solid #ccc;
+    border-bottom: 2px solid #4e8abf;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.project-box-title {
+    font-family: "Manrope", sans-serif;
+    color: #7d837f;
+    font-size: 22px;
+    text-align: left;
+    font-weight: 400;
+}
+
+.project-box-title:hover {
+    color: #01aa3f;
+    cursor: pointer;
+}
+
+.divider {
+    border-top: 2px solid #b2b2b2;
+    margin: 20px 0;
+    margin-right: 50px;
+}
+
+.project-box-details {
+    text-align: left;
+    color: #757575;
+}
+
+.project-box-details span {
+    font-weight: bold;
+}
+
+.project-box-details p {
+    margin: 0;
+}
+
+.project-box .view-more {
+    text-align: left;
+    padding-top: 10px;
+    color: #4e8abf;
+    font-weight: 500;
+}
+
+.view-more p {
+    margin: 0;
+}
+
+.view-more p:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+    .project_content {
+        padding: 20px 10px;
+    }
+
+    .project_list {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .project-box {
+        padding: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-box-title {
+        font-size: 18px;
+    }
+
+    .divider {
+        margin: 15px 0;
+        margin-right: 20px;
+    }
+
+    .project-box-details {
+        font-size: 14px;
+    }
+
+    .view-more {
+        font-size: 14px;
+    }
+
+    .nav-tabs {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-tabs nav .nav-tabs .nav-link {
+        white-space: nowrap;
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* TABLET VIEW */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .project_content {
+        padding: 20px 0;
+    }
+
+    .project_list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .project-box {
+        padding: 15px;
+    }
+
+    .project-box-title {
+        font-size: 20px;
+    }
+
+    .divider {
+        margin-right: 30px;
+    }
+
+    .project-box-details {
+        font-size: 14px;
+    }
+
+    .view-more {
+        font-size: 14px;
+        padding-top: 8px;
+    }
+
+    .view-more p:hover {
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
